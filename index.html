@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Диктовка</title>
+<meta name="description" content="Голос в текст прямо на телефоне, без интернета и сервера.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121615" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Диктовка">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Диктовка</h1>
+    <label class="lang"><span class="sr">Язык речи</span>
+      <select id="lang" name="lang">
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+        <option value="uk">Українська</option>
+      </select>
+    </label>
+  </header>
+
+  <p id="install" class="note" hidden>Чтобы запускать как приложение: «Поделиться», затем «На экран “Домой”».</p>
+
+  <div class="paper">
+    <label class="sr" for="text">Распознанный текст</label>
+    <textarea id="text" name="text" autocomplete="off" placeholder="Здесь появится текст…"></textarea>
+    <button id="copy" type="button" class="copy" disabled>Скопировать</button>
+  </div>
+
+  <footer>
+    <p id="status" role="status">Загружаю…</p>
+    <progress id="progress" max="1" value="0" aria-label="Загрузка модели" hidden></progress>
+    <button id="mic" type="button" class="mic" disabled aria-label="Начать запись">
+      <svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+      <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+    </button>
+    <p class="credit">Звук не покидает телефон. <a href="https://github.com/dkaraush/tinyasr" translate="no">TinyASR</a>, GPL-3.0</p>
+  </footer>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>
